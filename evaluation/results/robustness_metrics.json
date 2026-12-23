@@ -1,0 +1,314 @@
+{
+  "generated_at_iso": "2026-12-23T15:54:46Z",
+  "eval_runtime_sec": 33.69,
+  "face_robustness": {
+    "simulated_face_conditions": [
+      {
+        "condition": "Unmodified Baseline (2x Scale)",
+        "evidence_type": "Simulated Control (AT&T Subset)",
+        "sample_count": 40,
+        "yunet_detection_rate": 1.0,
+        "quality_gate_pass_rate": 1.0,
+        "quality_reject_reasons": {},
+        "mediapipe_landmark_rate": 1.0,
+        "sface_end_to_end_gar": 1.0,
+        "sface_conditional_gar": 1.0,
+        "avg_matched_similarity": 0.8602,
+        "imposter_probes": 40,
+        "imposter_far": 0.075
+      },
+      {
+        "condition": "Low Lighting (0.25x brightness)",
+        "evidence_type": "Simulated Transformation",
+        "sample_count": 40,
+        "yunet_detection_rate": 1.0,
+        "quality_gate_pass_rate": 0.0,
+        "quality_reject_reasons": {
+          "Face too blurry": 40
+        },
+        "mediapipe_landmark_rate": 1.0,
+        "sface_end_to_end_gar": 1.0,
+        "sface_conditional_gar": 1.0,
+        "avg_matched_similarity": 0.8285,
+        "imposter_probes": 40,
+        "imposter_far": 0.0
+      },
+      {
+        "condition": "Extreme Dark Cabin (0.15x brightness)",
+        "evidence_type": "Simulated Transformation",
+        "sample_count": 40,
+        "yunet_detection_rate": 1.0,
+        "quality_gate_pass_rate": 0.0,
+        "quality_reject_reasons": {
+          "Face too blurry": 40
+        },
+        "mediapipe_landmark_rate": 1.0,
+        "sface_end_to_end_gar": 1.0,
+        "sface_conditional_gar": 1.0,
+        "avg_matched_similarity": 0.7858,
+        "imposter_probes": 0,
+        "imposter_far": null
+      },
+      {
+        "condition": "Uneven Side Lighting (0.18x->1.15x)",
+        "evidence_type": "Simulated Transformation",
+        "sample_count": 40,
+        "yunet_detection_rate": 1.0,
+        "quality_gate_pass_rate": 0.775,
+        "quality_reject_reasons": {
+          "Face too blurry": 9
+        },
+        "mediapipe_landmark_rate": 1.0,
+        "sface_end_to_end_gar": 1.0,
+        "sface_conditional_gar": 1.0,
+        "avg_matched_similarity": 0.8373,
+        "imposter_probes": 40,
+        "imposter_far": 0.025
+      },
+      {
+        "condition": "Sunglasses / Eye-Band Occlusion",
+        "evidence_type": "Simulated Transformation",
+        "sample_count": 40,
+        "yunet_detection_rate": 1.0,
+        "quality_gate_pass_rate": 1.0,
+        "quality_reject_reasons": {},
+        "mediapipe_landmark_rate": 1.0,
+        "sface_end_to_end_gar": 1.0,
+        "sface_conditional_gar": 1.0,
+        "avg_matched_similarity": 0.6979,
+        "imposter_probes": 0,
+        "imposter_far": null
+      },
+      {
+        "condition": "Lower-Face Mask / Hand Occlusion",
+        "evidence_type": "Simulated Transformation",
+        "sample_count": 40,
+        "yunet_detection_rate": 1.0,
+        "quality_gate_pass_rate": 1.0,
+        "quality_reject_reasons": {},
+        "mediapipe_landmark_rate": 1.0,
+        "sface_end_to_end_gar": 0.95,
+        "sface_conditional_gar": 0.95,
+        "avg_matched_similarity": 0.5916,
+        "imposter_probes": 0,
+        "imposter_far": null
+      },
+      {
+        "condition": "Off-Axis Head Yaw (~25 deg warp)",
+        "evidence_type": "Simulated Transformation",
+        "sample_count": 40,
+        "yunet_detection_rate": 1.0,
+        "quality_gate_pass_rate": 1.0,
+        "quality_reject_reasons": {},
+        "mediapipe_landmark_rate": 1.0,
+        "sface_end_to_end_gar": 1.0,
+        "sface_conditional_gar": 1.0,
+        "avg_matched_similarity": 0.7946,
+        "imposter_probes": 0,
+        "imposter_far": null
+      },
+      {
+        "condition": "Far Camera Distance (0.50x / 92x112px)",
+        "evidence_type": "Simulated Transformation",
+        "sample_count": 40,
+        "yunet_detection_rate": 1.0,
+        "quality_gate_pass_rate": 0.1,
+        "quality_reject_reasons": {
+          "Face too small": 36
+        },
+        "mediapipe_landmark_rate": 1.0,
+        "sface_end_to_end_gar": 1.0,
+        "sface_conditional_gar": 1.0,
+        "avg_matched_similarity": 0.8547,
+        "imposter_probes": 0,
+        "imposter_far": null
+      },
+      {
+        "condition": "Very Far Distance (0.38x / 70x85px)",
+        "evidence_type": "Simulated Transformation",
+        "sample_count": 40,
+        "yunet_detection_rate": 1.0,
+        "quality_gate_pass_rate": 0.0,
+        "quality_reject_reasons": {
+          "Face too small": 40
+        },
+        "mediapipe_landmark_rate": 1.0,
+        "sface_end_to_end_gar": 1.0,
+        "sface_conditional_gar": 1.0,
+        "avg_matched_similarity": 0.84,
+        "imposter_probes": 0,
+        "imposter_far": null
+      },
+      {
+        "condition": "Severe Motion / Defocus Blur (k=11)",
+        "evidence_type": "Simulated Transformation",
+        "sample_count": 40,
+        "yunet_detection_rate": 1.0,
+        "quality_gate_pass_rate": 0.0,
+        "quality_reject_reasons": {
+          "Face too blurry": 40
+        },
+        "mediapipe_landmark_rate": 1.0,
+        "sface_end_to_end_gar": 1.0,
+        "sface_conditional_gar": 1.0,
+        "avg_matched_similarity": 0.7743,
+        "imposter_probes": 0,
+        "imposter_far": null
+      }
+    ],
+    "simulated_dual_face_cabin": {
+      "evidence_type": "Simulated Composite (Driver + Passenger Close-Up)",
+      "pair_count": 20,
+      "yunet_multi_face_rejected_rate": 1.0,
+      "mediapipe_blocked_unsafe_or_multi_rate": 1.0
+    }
+  },
+  "real_scene_robustness": {
+    "genuine_portraits_with_glasses_shadows": [
+      {
+        "filename": "2009-05-03_Man_talking_on_cell_phone_in_parking_lot.jpg",
+        "condition": "Prescription glasses + bright daylight",
+        "yunet_faces": 1,
+        "mediapipe_status": "ok"
+      },
+      {
+        "filename": "Wyr_ba_Poland_Unsplash_.jpg",
+        "condition": "Dark sunglasses + outdoor ear call",
+        "yunet_faces": 1,
+        "mediapipe_status": "no_face"
+      },
+      {
+        "filename": "Talking_on_a_Sony_Xperia_Z_Ultra.jpg",
+        "condition": "Glasses + close profile + hand/phone facial occlusion",
+        "yunet_faces": 0,
+        "mediapipe_status": "no_face"
+      },
+      {
+        "filename": "Hombre_hablando_por_t_lefono_en_el_MAM_Uy_.jpg",
+        "condition": "Deep side shadow profile + ear occlusion",
+        "yunet_faces": 1,
+        "mediapipe_status": "ok"
+      },
+      {
+        "filename": "Connetions.jpg",
+        "condition": "Harsh uneven sunlight + headwear",
+        "yunet_faces": 1,
+        "mediapipe_status": "ok"
+      },
+      {
+        "filename": "DJ_ICE_MAN.jpg",
+        "condition": "Low resolution (170x247) + cap shadow",
+        "yunet_faces": 1,
+        "mediapipe_status": "no_face"
+      }
+    ],
+    "genuine_coco_multi_face_scenes": {
+      "evidence_type": "Genuine Dataset Subset (COCO128 Multi-Person Frames)",
+      "sample_count": 12,
+      "yunet_multi_face_detected_rate": 1.0,
+      "mediapipe_status_distribution": {
+        "multiple_faces": 1,
+        "no_face": 9,
+        "ok": 2
+      }
+    },
+    "genuine_no_driver_scenes": {
+      "evidence_type": "Genuine Dataset Subset (67 COCO128 Zero-Person + 2 Empty Cabin Cockpits)",
+      "sample_count": 69,
+      "yunet_false_face_rate": 0.0145,
+      "yunet_false_face_files": [
+        "000000000394.jpg"
+      ],
+      "mediapipe_false_ok_rate": 0.0145,
+      "mediapipe_false_ok_files": [
+        "000000000394.jpg"
+      ],
+      "misleading_safe_monitoring_count": 0
+    }
+  },
+  "phone_robustness": {
+    "input_size": 480,
+    "confidence_threshold": 0.35,
+    "genuine_phone_by_challenge": {
+      "Clear Handheld & Close-Up": {
+        "images": 4,
+        "gt_boxes": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "evidence_type": "Genuine Real-World Photos (480x480, conf=0.35)"
+      },
+      "Glasses / Ear / Hand Occlusion": {
+        "images": 5,
+        "gt_boxes": 5,
+        "tp": 2,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.4,
+        "evidence_type": "Genuine Real-World Photos (480x480, conf=0.35)"
+      },
+      "Extreme Glare / Dark Shadow / Low-Res": {
+        "images": 3,
+        "gt_boxes": 3,
+        "tp": 0,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "evidence_type": "Genuine Real-World Photos (480x480, conf=0.35)"
+      }
+    },
+    "cabin_negative_false_positives": {
+      "tested": 2,
+      "false_positives": 0
+    },
+    "simulated_lighting_and_glare_on_held_out": {
+      "unmodified_held_out": {
+        "images": 6,
+        "gt_boxes": 8,
+        "tp": 5,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.8333,
+        "recall": 0.625,
+        "evidence_type": "Genuine Held-Out Control"
+      },
+      "simulated_low_light_035x": {
+        "images": 6,
+        "gt_boxes": 8,
+        "tp": 3,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.75,
+        "recall": 0.375,
+        "evidence_type": "Simulated Low-Light (0.35x)"
+      },
+      "simulated_windshield_glare": {
+        "images": 6,
+        "gt_boxes": 8,
+        "tp": 5,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.8333,
+        "recall": 0.625,
+        "evidence_type": "Simulated Windshield Glare"
+      }
+    }
+  },
+  "tracking_loss_and_recovery_checks": {
+    "total_checks": 7,
+    "passed_checks": 7,
+    "checks": {
+      "no_face_never_safe_transitions_absent_unavailable": true,
+      "recovers_cleanly_after_temporary_no_face": true,
+      "multiple_faces_blocks_safe_monitoring": true,
+      "recovers_cleanly_after_multiface_clears": true,
+      "tracking_loss_freezes_unsafe_timer_and_stops_false_15s_escalation": true,
+      "confirmed_recovery_after_gap_stops_buzzer": true,
+      "phone_stale_never_sustained_unsafe": true
+    }
+  }
+}

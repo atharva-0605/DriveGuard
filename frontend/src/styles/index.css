@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@source "..";
+@source "../../index.html";
+
+:root {
+  --sd-primary: #2563eb;
+  --sd-secondary: #6366f1;
+  --sd-accent: #0ea5e9;
+  --sd-bg: #f8fafc;
+  --sd-card: #ffffff;
+  --sd-text: #0f172a;
+  --sd-muted: #64748b;
+  --sd-border: #e2e8f0;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--sd-border);
+    box-sizing: border-box;
+  }
+
+  html {
+    width: 100%;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light;
+    background-color: var(--sd-bg);
+    color: var(--sd-text);
+  }
+
+  body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--sd-bg);
+    color: var(--sd-text);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sd-primary);
+    outline-offset: 2px;
+  }
+}
+
+.sd-brand-gradient {
+  background-image: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #0284c7 100%);
+}
+
+.sd-gradient-text {
+  display: inline-block;
+  padding-bottom: 0.06em;
+  background-image: linear-gradient(95deg, #1d4ed8 0%, #4338ca 52%, #0369a1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.sd-accent-surface {
+  background-image: linear-gradient(135deg, #eff6ff 0%, #eef2ff 55%, #f0f9ff 100%);
+}
+
+.sd-hero-mesh {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.09) 0%, transparent 44%),
+    radial-gradient(circle at 86% 14%, rgba(99, 102, 241, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 60% 88%, rgba(14, 165, 233, 0.06) 0%, transparent 48%);
+}
+
+.sd-cockpit-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

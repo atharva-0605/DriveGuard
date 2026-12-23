@@ -1,0 +1,44 @@
+{
+  "evaluation_version": "1.0",
+  "hardware_target": "Intel Core i5-7200U CPU-only, 12 GB RAM, Windows 11, Python 3.12",
+  "datasets": {
+    "att_orl_faces": {
+      "name": "AT&T Database of Faces (ORL)",
+      "url": "https://www.cl.cam.ac.uk/research/dtg/attarchive/pub/data/att_faces.zip",
+      "license": "Academic / non-commercial evaluation with attribution to AT&T Laboratories Cambridge",
+      "subjects": 40,
+      "images_per_subject": 10,
+      "total_images": 400,
+      "enrolled_subjects": 20,
+      "enroll_samples_per_subject": 3,
+      "genuine_probes_per_subject": 7,
+      "unknown_subjects": 20
+    },
+    "coco128": {
+      "name": "COCO128 Detection Subset",
+      "url": "https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128.zip",
+      "license": "CC-BY-4.0 (underlying COCO images & annotations via ultralytics/assets)",
+      "total_images": 128,
+      "target_class_id": 67,
+      "target_class_name": "cell phone"
+    },
+    "driver_phone_samples": {
+      "name": "Curated Wikimedia Commons Real Phone & Driver Cabin Subset + COCO128 Distractors",
+      "license": "CC-BY / CC-BY-SA / CC0 / Public Domain (Wikimedia Commons) + COCO128 CC-BY-4.0 negatives",
+      "tuning_positives": 6,
+      "tuning_negatives": 21,
+      "eval_positives": 6,
+      "eval_negatives": 21
+    }
+  },
+  "thresholds_kept_unchanged": {
+    "sface_cosine_threshold": 0.363,
+    "yunet_score_threshold": 0.75,
+    "face_min_blur_variance": 25.0,
+    "baseline_yolo_input_size": 320,
+    "yolo_input_size": 480,
+    "yolo_conf_threshold": 0.35,
+    "yolo_nms_threshold": 0.45,
+    "eval_iou_threshold": 0.50
+  }
+}

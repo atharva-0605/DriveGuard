@@ -1,0 +1,16 @@
+# Phase 1.1 Minimal Dependencies (CPU-only, Windows / Python 3.12)
+# Using opencv-contrib-python to remain compatible with upcoming MediaPipe integration
+# and avoid conflicting OpenCV distributions.
+numpy==2.5.5
+opencv-contrib-python==5.1.0.95
+mediapipe==1.4.0
+python-dotenv==1.2.4
+pytest==9.2.0
+SQLAlchemy==2.1.10
+alembic==1.20.1
+argon2-cffi==25.1.0
+cryptography==51.0.1
+fastapi==0.168.0
+uvicorn==0.56.0
+websockets==17.4
+httpx==0.29.0

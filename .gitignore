@@ -1,0 +1,84 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node.js & Frontend build outputs
+node_modules/
+frontend/dist/
+frontend/build/
+.vite/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+biometric*.key
+keys/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Downloaded model binaries
+backend/models/*.onnx
+backend/models/*.tflite
+backend/models/*.task
+backend/models/*.pt
+backend/models/*.pth
+backend/models/*.bin
+backend/models/*.pb
+*.onnx
+*.tflite
+*.task
+*.pt
+
+# Local data, biometric embeddings, captured images & video recordings
+data/*
+!data/.gitkeep
+*.npy
+*.npz
+*.pkl
+*.jpg
+*.jpeg
+*.png
+!docs/images/architecture.png
+!docs/screenshots/*.png
+!evaluation/results/charts/*.png
+*.bmp
+*.webp
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Evaluation downloaded datasets (keep reports, scripts & configs tracked)
+evaluation/data/
+
+# Logs & OS/Editor metadata
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
