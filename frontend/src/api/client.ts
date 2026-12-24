@@ -1,3 +1,4 @@
+import { formatApiErrorDetail } from '@/lib/apiError'
 import { readCookieValue } from '@/lib/utils'
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
@@ -71,9 +72,11 @@ export async function apiRequest<T>(
   if (!response.ok) {
     let detail = `Request failed (${response.status})`
     try {
-      const parsed = (await response.json()) as { detail?: string }
-      if (parsed?.detail) {
-        detail = parsed.detail
+      const parsed = (await response.json()) as { detail?: unknown; message?: unknown }
+      if (parsed?.detail !== undefined) {
+        detail = formatApiErrorDetail(parsed.detail, response.status)
+      } else if (parsed?.message !== undefined) {
+        detail = formatApiErrorDetail(parsed.message, response.status)
       }
     } catch {
       // Non-JSON error body; keep status summary.

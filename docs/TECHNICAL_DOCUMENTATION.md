@@ -77,7 +77,7 @@ DriveGuard delivers a **100% locally executed**, CPU-first driver safety monitor
 │   ├── safety/                    # risk/ (MultiSignalRiskEngine) and alerts/ (IntelligentSafetyAlertService)
 │   ├── security/                  # BiometricProofRegistry, biometric crypto re-export, password hashing
 │   ├── services/                  # Account, driver, monitoring session, and background PersistenceCoordinator services
-│   ├── tests/                     # 99 automated pytest regression & security tests
+│   ├── tests/                     # 102 automated pytest regression & security tests
 │   └── vision/                    # camera/, landmarks/, authentication/, fatigue/, attention/, object_detection/, activity/, games/
 ├── docs/                          # Consolidated technical, evaluation, security, validation docs & images/architecture.png
 ├── evaluation/                    # Reproducible offline accuracy/robustness/benchmark scripts, metrics & charts
@@ -177,7 +177,7 @@ For complete cryptographic architecture, key resolution order, and key backup/re
 ### REST & WebSocket Interface (`backend/app/api/routers/`)
 - **Health**: `GET /api/v1/health`, `GET /api/v1/ready` (`40` total OpenAPI paths exposed at `/docs`).
 - **Auth (`/api/v1/auth`)**: `/register`, `/login`, `/logout`, `/me`, `/change-password`.
-- **Drivers & Calibration (`/api/v1/drivers`)**: CRUD (`""`, `"/{driver_id}"`), `/enroll/{start,status,cancel}`, `/authenticate/{start,status,cancel}`, `/calibration/status`, `/calibration/{fatigue,attention}/start`, `/calibration/cancel`.
+- **Drivers & Calibration (`/api/v1/drivers`)**: CRUD (`""`, `"/{driver_id}"`), `/enroll/{start,status,cancel}`, `/authenticate/{start,status,cancel}`, `/calibration/status`, `/calibration/{fatigue,attention}/start`, `/calibration/cancel`. Accepts `1–64` character `[A-Za-z0-9_-]` identifiers (supporting simple numeric IDs such as `1`, `2`, `3` alongside alphanumeric IDs such as `driver_01`) and non-empty `1–120` character display names, with frontend formatting of FastAPI/Pydantic 422 validation arrays and 409 conflict messages into readable alerts.
 - **Monitoring (`/api/v1/monitoring`)**: `/start`, `/status`, `/stop`, `/summary`, `/rest-break/launch-snake`, `/rest-break/dismiss`, `/rest/report-break`, `/alerts/acknowledge`, `/audio`.
 - **Analytics (`/api/v1/analytics`)**: `/overview`, `/sessions`, `/sessions/{session_id}` (GET/DELETE), `/sessions/{session_id}/{risk-history,alert-events}`, `/incidents`, `/incidents/categories`, `/rest-history`.
 - **Snake Rest Break (`/api/v1/games/snake`)**: `/start`, `/{activity_id}/finish`, `/status`, `/history`.
@@ -261,9 +261,9 @@ Full experimental details, confusion matrices, parameter sweeps, and five reprod
   - Quality filters rejected **`100%`** of simulated severe low-light (`0.25x`/`0.15x`), far distance (`0.38x`), and severe defocus blur attempts (`0%` false auth passes) and **`100%`** of dual-face driver+passenger pairs; zero-person scenes produced **`0/69`** false safe `LOW` risk classifications; `7/7` tracking-loss/timer-freeze/recovery scenarios passed.
 
 ### Final Automated & Manual Verification Status
-- **Backend Automated Suite (`pytest backend/tests -q`)**: **`99 passed`** (`0` failed, `0` skipped, `67.96 s` on isolated `tmp_path` fixtures).
-- **Frontend Unit Tests (`node --test frontend/tests/snakeGame.test.ts`)**: **`5 passed`** (`0` failed).
-- **Frontend Static Verification (`npm run lint; npm run build`)**: Passed (`0` ESLint/TypeScript errors, `48.08 kB` entry JS bundle, built in `2.94 s`).
+- **Backend Automated Suite (`pytest backend/tests -q`)**: **`102 passed`** (`0` failed, `0` skipped, `74.11 s` on isolated `tmp_path` fixtures; expanded from `99` in Phase 9.1 with numeric/single-char driver profile validation regression tests).
+- **Frontend Unit Tests (`node --test frontend/tests/snakeGame.test.ts frontend/tests/apiError.test.ts`)**: **`7 passed`** (`0` failed; expanded from `5` Snake unit tests to verify FastAPI 422/409 readable error formatting).
+- **Frontend Static Verification (`npm run lint; npm run build`)**: Passed (`0` ESLint/TypeScript errors, `48.08 kB` entry JS bundle, built in `3.08 s`).
 - **Environment & Startup Smoke**: `pip check` found zero broken dependencies; isolated FastAPI `/api/v1/health`, `/api/v1/ready`, and `/openapi.json` (`40` paths) returned `200 OK` with SQLite `WAL` mode and `foreign_keys` enabled.
 - **Manual Live Verification *(separate from automated runs)***: User-confirmed live webcam/browser verification across account auth, enrollment/consent, fatigue & attention calibration, `5s` buzzer, `15s` rest-break intervention, natural fatigue recovery, parked-only Snake handover (`10` apples), analytics/reports, and responsive UI.
 

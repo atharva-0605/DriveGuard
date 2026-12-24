@@ -20,7 +20,7 @@ Generated from reproducible offline evaluation scripts (`python evaluation/run_a
 | **Real Phone & Cabin Set** | Curated Wikimedia Commons (CC/PD) + COCO128 Negatives | `Tuning: 6 pos + 21 neg`; `Held-Out Eval: 6 pos (8 boxes) + 21 neg` | Visually verified pixel phone boxes + non-phone scenes | Phase 8.6.1.1 before/after split |
 | **Liveness & Auth Gate** | `eval_face_and_liveness.py` | `7` deterministic scenarios | Expected pass/fail state transitions | Controlled scenario test |
 | **Phone Activity Logic** | `eval_object_and_activity.py` | `8` temporal/spatial scenarios | Expected `PhoneActivityState` & subtype | Controlled scenario test |
-| **Fatigue / Attention / Risk / Alerts** | `eval_safety_and_performance.py` + `pytest` | `20` controlled checks (`96` tests at Phase 8.6.1; `99` in final Phase 9.1 suite) | Deterministic state/timer/buzzer transitions | Controlled & regression |
+| **Fatigue / Attention / Risk / Alerts** | `eval_safety_and_performance.py` + `pytest` | `20` controlled checks (`96` tests at Phase 8.6.1; `99` at Phase 9.1; **`102` current**) | Deterministic state/timer/buzzer transitions | Controlled & regression |
 | **CPU Runtime & Hardware** | `benchmark_runtime.py` | `60.0 s` sustained CPU stream (`1200` frames) | Real Windows process CPU% & RAM counters | Measured laptop benchmark |
 
 ### Skipped External Benchmarks (Documented Scope Boundary)
@@ -128,7 +128,7 @@ Running calibrated `CombinedDriverMonitoringService` (MediaPipe + Fatigue + Atte
 
 ## 4. Safety Logic Verification Results
 
-All core safety, alerting, and recovery state machines are verified by deterministic evaluation scenarios (`12/12` in `eval_safety_and_performance.py`) and the full backend automated test suite (`96/96` passing at Phase 8.6.1 benchmark time, expanded to **`99/99` backend + `5/5` frontend unit tests passing** in Phase 9.1 with 3 biometric encryption tests added; zero skipped assertions):
+All core safety, alerting, and recovery state machines are verified by deterministic evaluation scenarios (`12/12` in `eval_safety_and_performance.py`) and the full backend automated test suite (`96/96` passing at Phase 8.6.1 benchmark time, `99/99` backend + `5/5` frontend in Phase 9.1, and **`102/102` backend + `7/7` frontend unit tests passing** currently with driver validation & error-formatting tests added; zero skipped assertions):
 
 - **Adaptive Risk Fusion & Stabilization** (`test_risk_engine.py`, `test_phase844_fatigue_recovery.py`): Weighted risk fusion (`0.45` fatigue / `0.35` attention / `0.20` phone), hysteresis confirmation, and Phase 8.4.4 fatigue recovery prevent cumulative latches (`47/100` fatigue / `33/100` risk) and decay scores smoothly back to `LOW` baseline after sustained normal open-eye or quiet non-yawning observations.
 - **Unified `5s` Buzzer & `15s` Rest-Break Intervention** (`test_phase843_enhancements.py`): Independent continuous-unsafe timers across `fatigue`, `attention`, and `phone_activity` suppress standard buzzers during `0–5s`, activate audio at `5s`, trigger critical rest-break intervention at `15s`, stop audio upon confirmed recovery, reset condition timers cleanly, and support repeat cycles. Immediate severe alerts (`PROLONGED_EYE_CLOSURE`, `MULTIPLE_SEVERE_INDICATORS`, `CRITICAL`) bypass the `5s` delay.
@@ -154,11 +154,11 @@ All core safety, alerting, and recovery state machines are verified by determini
 # 2. Run Phase 8.6.2 real-world robustness suite & chart
 .\.venv\Scripts\python.exe evaluation\scripts\eval_robustness.py
 
-# 3. Run full final backend & safety/security verification suite (99 backend tests)
+# 3. Run full backend & safety/security verification suite (102 backend tests)
 .\.venv\Scripts\pytest.exe backend/tests -q
 
-# 4. Verify frontend unit tests (5 Snake tests), ESLint, and production bundle
-node --test frontend/tests/snakeGame.test.ts
+# 4. Verify frontend unit tests (7 tests: Snake + API error formatting), ESLint, and production bundle
+node --test frontend/tests/snakeGame.test.ts frontend/tests/apiError.test.ts
 Push-Location frontend; npm run lint; npm run build; Pop-Location
 ```
 
@@ -169,7 +169,7 @@ Push-Location frontend; npm run lint; npm run build; Pop-Location
 - Engineered a CPU-first driver safety platform executing **MediaPipe 478-landmark tracking (`20.93 ms` mean)**, **YOLO11n ONNX `480×480` (`93.093 ms` mean)**, **risk fusion (`0.207 ms`)**, and **alert/buzzer orchestration (`0.207 ms`)** in real time on a `4-thread` `Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz` using **`17.32%` mean CPU** and **`442.63 MB` peak RAM** (`41.78 FPS` unthrottled facial pipeline capacity).
 - Achieved **`100.00%` YuNet face detection** (`400` AT&T ORL images), **`100.00%` genuine verification recall / `96.47%` verification accuracy** across `340` SFace biometric probes (`F1=95.89%`), **`56.40%` COCO128 multi-class mAP@50**, and **`0.00%` phone false positives** across `123` COCO distractor scenes. Raised held-out real phone recall from **`25.0%`** (`320×320`) to **`62.5%`** (`480×480`, `F1=71.4%`) with **`0.00%` false positives** on unseen negative scenes.
 - Cut SQLite persistence churn from **`544` batches / `1,723` incident writes** down to **`33` batches / `53` writes** per 60-second active-incident session via background write coalescing with **`0` failed batches**.
-- Validated end-to-end safety state machines across `96` Phase 8.6.1 automated backend tests (final Phase 9.1 suite: **`99` backend + `5` frontend unit tests passing**, incorporating `5s` buzzer activation, `15s` rest-break intervention, non-latching fatigue recovery, notification persistence, tracking-loss safeguards, and `AES-256-GCM` biometric security) plus **`7/7` Phase 8.6.2 robustness tracking-loss/recovery scenarios**.
+- Validated end-to-end safety state machines across `96` Phase 8.6.1 automated backend tests (Phase 9.1 baseline: `99` backend + `5` frontend; current post-validation fix suite: **`102` backend + `7` frontend unit tests passing**, incorporating `5s` buzzer activation, `15s` rest-break intervention, non-latching fatigue recovery, notification persistence, tracking-loss safeguards, `AES-256-GCM` biometric security, and driver profile validation) plus **`7/7` Phase 8.6.2 robustness tracking-loss/recovery scenarios**.
 
 ---
 
@@ -194,7 +194,7 @@ Measured offline in `33.69 s` via [eval_robustness.py](../evaluation/scripts/eva
 | **Missing Driver (`COCO` Zero-Person + Cabins)** | **Genuine** Dataset (`COCO`+Cabin) | `69` (`67+2`) | Cabin interiors `0/2` FP; COCO animal face `000000000394.jpg` (dog) `1/69` (`1.45%`) YuNet/MP hit; **`0/69` false safe `LOW` risk** | Zero-person scenes never yield safe `LOW` risk; YuNet/MP can still trigger on close non-human animal faces |
 | **Phone Detection by Challenge (`480×480`)** | **Genuine** Real Phone Photos | `12` pos (`14` boxes) + `2` cabins | Clear/Close **`100.0%`** (`6/6`); Glasses/Ear/Hand Occl. **`40.0%`** (`2/5`); Extreme Glare/Dark/Low-Res **`0.0%`** (`0/3`, `1` FP jersey `"9"`); Cabins **`0/2` FP** | Clear phones are detected reliably; dark shadow (`Hombre`), glare (`Hand_held_phone_in_car`), and lookalike block numerals remain failure cases |
 | **Phone Low-Light vs Glare (`Held-Out`)** | **Simulated** Lighting (`n=6` pos) | `6` (`8` boxes) | Unmodified `62.5%` rec -> **Low-Light (`0.35x`): `37.5%`** (`prec=75.0%`); Wind. Glare washout: `62.5%` | Low ambient cabin light cuts phone recall nearly in half (`62.5% -> 37.5%`) |
-| **Tracking Loss, Multi-Face & Recovery Loops** | **Controlled Pipeline Scenarios** | `7` checks (`+96` pytest at 8.6.2 / `99` final) | **`7/7` robustness checks passed** (`no_face` never `NORMAL`/`ATTENTIVE`/`LOW`, pauses unsafe timers without false `15s` escalation, recovers to `ATTENTIVE` in `~2.2s` & full PERCLOS in `26s`, stops buzzer cleanly; automated pytest verified) | Missing/invalid observations fail safe and freeze timers rather than decaying fatigue or advancing unsafe episodes |
+| **Tracking Loss, Multi-Face & Recovery Loops** | **Controlled Pipeline Scenarios** | `7` checks (`+96` pytest at 8.6.2 / `102` current) | **`7/7` robustness checks passed** (`no_face` never `NORMAL`/`ATTENTIVE`/`LOW`, pauses unsafe timers without false `15s` escalation, recovers to `ATTENTIVE` in `~2.2s` & full PERCLOS in `26s`, stops buzzer cleanly; automated pytest verified) | Missing/invalid observations fail safe and freeze timers rather than decaying fatigue or advancing unsafe episodes |
 
 ![Real-World Robustness Evaluation](../evaluation/results/charts/robustness_eval.png)
 

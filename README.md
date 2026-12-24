@@ -34,7 +34,7 @@ Every core workflow—camera capture, identity gating, fatigue and head-pose est
 
 ## Key Features
 
-- **Biometric Authentication & Challenge Liveness** — Pretrained YuNet face detection and SFace `128-D` embeddings verify enrolled drivers after explicit consent, paired with randomized blink/yaw challenge liveness and periodic identity reconfirmation.
+- **Biometric Authentication & Challenge Liveness** — Pretrained YuNet face detection and SFace `128-D` embeddings verify enrolled drivers after explicit consent (supporting simple numeric IDs like `1`, `2`, `3` or alphanumeric IDs with readable API validation), paired with randomized blink/yaw challenge liveness and periodic identity reconfirmation.
 - **Personalized Fatigue Detection** — Calibrates driver-specific EAR and MAR baselines to track blinks, prolonged eye closure, sustained yawning, and time-weighted PERCLOS decay on CPU.
 - **Attention & Head-Pose Monitoring** — Uses single-pass MediaPipe (`478` landmarks) calibrated to a driver's neutral posture to detect sustained looking away, repeated head nodding, and driver absence.
 - **Optimized Phone Activity Detection** — Runs pretrained YOLO11n ONNX at `480×480` alongside spatial phone-to-face proximity and temporal filtering to distinguish mounted phones from suspected handheld usage.
@@ -56,7 +56,7 @@ Every core workflow—camera capture, identity gating, fatigue and head-pose est
 | **Safety Intelligence** | `MultiSignalRiskEngine` (`0–100` fusion & hysteresis), `IntelligentSafetyAlertService` (`5s`/`15s`/severe), non-blocking audio queue |
 | **Database & Persistence** | SQLite (`WAL` mode, 9 relational tables), SQLAlchemy `2.x`, Alembic migrations, background `PersistenceCoordinator` |
 | **Security & Privacy** | Argon2id (`argon2-cffi`), SHA-256 opaque session tokens (`HttpOnly` cookie + CSRF), `cryptography` (`AES-256-GCM`) |
-| **Testing & Evaluation** | Pytest (`99` backend tests), Node.js test runner (`5` frontend tests), ESLint, `tsc`, offline dataset & robustness benchmarks |
+| **Testing & Evaluation** | Pytest (`102` backend tests), Node.js test runner (`7` frontend tests), ESLint, `tsc`, offline dataset & robustness benchmarks |
 
 ---
 
@@ -99,7 +99,7 @@ All benchmarks below come from dataset-specific evaluations, controlled pipeline
 | **Phone Detection F1 Score** | Improved from `40%` to `71.43%` (precision `100% -> 83.33%`) |
 | **Camera Processing Pace** | `20 FPS` (`11.22 Hz` facial / `2.5 Hz` YOLO on `i5-7200U` CPU) |
 | **Missing-Driver Robustness** | `0/69` misleading safe states (`0/67` COCO + `0/2` cabins) |
-| **Automated Testing** | `99` backend + `5` frontend tests passed |
+| **Automated Testing** | `102` backend + `7` frontend tests passed |
 
 See the [Evaluation Report](docs/EVALUATION_REPORT.md) for complete sample counts, tuning sweeps, FAR/FRR metrics, 60-second CPU/RAM utilization benchmarks, and robustness limitations.
 

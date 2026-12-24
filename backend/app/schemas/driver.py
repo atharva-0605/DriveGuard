@@ -2,12 +2,17 @@
 
 from datetime import datetime
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class CreateDriverRequest(BaseModel):
-    driver_identifier: str = Field(min_length=2, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
-    display_name: str = Field(min_length=2, max_length=120)
+    driver_identifier: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
+    display_name: str = Field(min_length=1, max_length=120)
+
+    @field_validator("driver_identifier", "display_name", mode="before")
+    @classmethod
+    def _strip_text(cls, value: object) -> object:
+        return value.strip() if isinstance(value, str) else value
 
 
 class DeleteDriverRequest(BaseModel):

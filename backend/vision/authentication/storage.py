@@ -32,7 +32,7 @@ from backend.vision.authentication.types import (
 if TYPE_CHECKING:
     from backend.app.core.config import Settings
 
-_DRIVER_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{2,64}$")
+_DRIVER_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 _SCHEMA_VERSION_PLAINTEXT = BIOMETRIC_SCHEMA_VERSION_PLAINTEXT
 _SCHEMA_VERSION_ENCRYPTED = BIOMETRIC_SCHEMA_VERSION_ENCRYPTED
 
@@ -42,7 +42,7 @@ def validate_driver_id(driver_id: str) -> str:
     cleaned = driver_id.strip()
     if not _DRIVER_ID_PATTERN.fullmatch(cleaned):
         raise ValueError(
-            "driver_id must be 2-64 characters using letters, digits, '_' or '-' only."
+            "driver_id must be 1-64 characters using letters, digits, '_' or '-' only."
         )
     return cleaned
 

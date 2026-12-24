@@ -3,13 +3,18 @@
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class StartSnakeGameRequest(BaseModel):
-    driver_identifier: str = Field(min_length=2, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
+    driver_identifier: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
     parked_confirmed: bool
     related_session_id: str | None = Field(default=None, max_length=64)
+
+    @field_validator("driver_identifier", mode="before")
+    @classmethod
+    def _strip_driver_identifier(cls, value: object) -> object:
+        return value.strip() if isinstance(value, str) else value
 
 
 class FinishSnakeGameRequest(BaseModel):

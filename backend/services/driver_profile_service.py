@@ -160,8 +160,8 @@ class DriverProfileManagementService:
         """Create a new account-owned driver profile without duplicating embeddings."""
         safe_id = validate_driver_id(driver_identifier)
         clean_name = display_name.strip()
-        if len(clean_name) < 2 or len(clean_name) > 120:
-            raise DriverProfileServiceError("Display name must be between 2 and 120 characters.")
+        if len(clean_name) < 1 or len(clean_name) > 120:
+            raise DriverProfileServiceError("Display name must be between 1 and 120 characters.")
 
         # Refuse silently claiming an existing local biometric profile without explicit linking.
         if self._bio_store.exists(safe_id):

@@ -3,14 +3,19 @@
 from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from backend.app.schemas.game import SnakeGameActivityResponse
 
 
 class StartMonitoringRequest(BaseModel):
-    driver_identifier: str = Field(min_length=2, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
+    driver_identifier: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
     mute_alerts: bool = False
+
+    @field_validator("driver_identifier", mode="before")
+    @classmethod
+    def _strip_driver_identifier(cls, value: object) -> object:
+        return value.strip() if isinstance(value, str) else value
 
 
 class AudioPreferenceRequest(BaseModel):

@@ -233,7 +233,13 @@ export function DriversPage() {
         title="Driver Profiles"
         description="Register drivers under your account, record explicit biometric consent, and manage local facial templates."
         actions={
-          <Button variant="brand" onClick={() => setCreateOpen(true)}>
+          <Button
+          variant="brand"
+          onClick={() => {
+            setCreateError(null)
+            setCreateOpen(true)
+          }}
+        >
             <Plus className="h-4 w-4" />
             Add Driver Profile
           </Button>
@@ -387,12 +393,18 @@ export function DriversPage() {
       )}
 
       {/* Create Driver Dialog */}
-      <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+      <Dialog
+        open={createOpen}
+        onOpenChange={(open) => {
+          setCreateOpen(open)
+          if (!open) setCreateError(null)
+        }}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Add Driver Profile</DialogTitle>
             <DialogDescription>
-              Use a unique driver identifier (letters, digits, hyphens, or underscores).
+              Create a unique driver profile for biometric enrollment and personalized calibration.
             </DialogDescription>
           </DialogHeader>
           <form
@@ -400,13 +412,25 @@ export function DriversPage() {
             onSubmit={(e) => {
               e.preventDefault()
               setCreateError(null)
-              if (!newDriverId.trim() || !newDisplayName.trim()) {
-                setCreateError('Driver identifier and display name are required.')
+              const cleanId = newDriverId.trim()
+              const cleanName = newDisplayName.trim()
+              if (!cleanId) {
+                setCreateError('Driver identifier is required.')
+                return
+              }
+              if (!/^[A-Za-z0-9_-]{1,64}$/.test(cleanId)) {
+                setCreateError(
+                  'Driver identifier must be 1–64 characters using only letters, numbers, underscores (_), and hyphens (-).',
+                )
+                return
+              }
+              if (!cleanName) {
+                setCreateError('Display name is required and cannot be blank.')
                 return
               }
               createMutation.mutate({
-                driver_identifier: newDriverId.trim(),
-                display_name: newDisplayName.trim(),
+                driver_identifier: cleanId,
+                display_name: cleanName,
               })
             }}
           >
@@ -420,11 +444,14 @@ export function DriversPage() {
                 <Label htmlFor="driver-id">Driver Identifier</Label>
                 <Input
                   id="driver-id"
-                  placeholder="e.g. driver_02"
+                  placeholder="e.g. 1"
                   value={newDriverId}
                   onChange={(e) => setNewDriverId(e.target.value)}
                   required
                 />
+                <p className="text-[11px] text-slate-500">
+                  Enter a unique driver identifier, such as 1, 2, or 3.
+                </p>
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="driver-name">Display Name</Label>
