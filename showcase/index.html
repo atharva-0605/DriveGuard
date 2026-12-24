@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DriveGuard — Proactive Driver Safety System portfolio showcase: 100% local CPU computer vision, personalized fatigue and attention monitoring, YOLO11n phone activity, adaptive risk scoring, and AES-256-GCM biometric security."
+    />
+    <title>DriveGuard — Proactive Driver Safety System | Portfolio Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="DriveGuard Showcase Home">
+          <span class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">DriveGuard</span>
+            <span class="brand-subtitle">Proactive Driver Safety System</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#overview">Overview</a>
+          <a href="#features">Features</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#stack">Stack</a>
+          <a href="#evaluation">Evaluation</a>
+          <a href="#demo-video" data-demo-nav hidden>Demo Video</a>
+          <a href="#getting-started">Setup</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://github.com/atharva-0605/DriveGuard"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Repo
+          </a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#overview">Project Overview</a>
+          <a href="#features">Core Features</a>
+          <a href="#gallery">Application Gallery</a>
+          <a href="#architecture">System Architecture</a>
+          <a href="architecture.html">Interactive Diagram</a>
+          <a href="#stack">Technical Stack</a>
+          <a href="#evaluation">Evaluation &amp; Performance</a>
+          <a href="#demo-video" data-demo-nav hidden>Demo Video</a>
+          <a href="#getting-started">Getting Started</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- 1. Hero Section -->
+      <section id="top" class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="pill-row">
+              <span class="pill pill-primary">Project Showcase &bull; Portfolio Documentation</span>
+              <span class="pill pill-subtle">100% Local CPU &bull; Zero Cloud APIs</span>
+            </div>
+
+            <h1>
+              DriveGuard &mdash;
+              <span class="gradient-text">Proactive Driver Safety System</span>
+            </h1>
+
+            <p class="hero-tagline">Detect. Monitor. Protect. Prevent.</p>
+
+            <p class="hero-lead">
+              A CPU-first real-time driver monitoring and safety analytics web application combining
+              biometric identity authentication, driver-personalized fatigue and attention tracking,
+              YOLO11n phone activity detection, multi-signal risk scoring, and stateful safety
+              interventions &mdash; built to run completely offline on standard consumer hardware.
+            </p>
+
+            <div class="hero-ctas">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://github.com/atharva-0605/DriveGuard"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub
+              </a>
+              <a class="btn btn-secondary btn-lg" href="architecture.html">
+                Explore Interactive Architecture
+              </a>
+              <a class="btn btn-secondary btn-lg" href="#demo-video" data-demo-cta hidden>
+                Watch Demo Video
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#gallery">
+                View App Screenshots
+              </a>
+            </div>
+
+            <div class="scope-banner" role="note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+              <span>
+                <strong>Academic Portfolio Showcase:</strong> Static showcase hosted on GitHub Pages.
+                Real-time webcam AI monitoring runs locally; DriveGuard is an assistance prototype,
+                not a certified automotive safety or medical system.
+              </span>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Measured local execution summary">
+            <div class="hero-card-header">
+              <div class="hero-card-brand">
+                <span class="brand-badge brand-badge-sm" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="card-kicker">Verified CPU Baseline</div>
+                  <div class="card-heading">Intel Core i5-7200U</div>
+                </div>
+              </div>
+              <span class="status-chip">Local Only</span>
+            </div>
+
+            <div class="metric-tiles">
+              <div class="metric-tile">
+                <span class="metric-value">20.0 FPS</span>
+                <span class="metric-label">Webcam Loop Pace</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-value">11.22 Hz</span>
+                <span class="metric-label">Facial Pipeline (23.4 ms)</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-value">96.47%</span>
+                <span class="metric-label">SFace Accuracy (ORL)</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-value">104 / 104</span>
+                <span class="metric-label">Automated Tests Passing</span>
+              </div>
+            </div>
+
+            <div class="hero-card-checks">
+              <div class="check-item">
+                <span class="check-dot"></span>
+                <span><strong>Single-Pass MediaPipe:</strong> 478 landmarks drive liveness, fatigue, pose, phone sync &amp; Snake break</span>
+              </div>
+              <div class="check-item">
+                <span class="check-dot"></span>
+                <span><strong>AES-256-GCM Vault:</strong> External 256-bit key protects stored 128-D embeddings at rest</span>
+              </div>
+              <div class="check-item">
+                <span class="check-dot"></span>
+                <span><strong>Fail-Closed Safety:</strong> Tracking loss freezes unsafe timers rather than faking safe states</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. Project Overview -->
+      <section id="overview" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Project Overview</span>
+            <h2>Built for Privacy, Accountability, and Consumer Hardware</h2>
+            <p>
+              Balancing real-time safety detection with strict privacy boundaries without cloud GPUs or proprietary sensors.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card reveal">
+              <div class="icon-box icon-rose" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                  <path d="M12 9v4" />
+                  <path d="M12 17h.01" />
+                </svg>
+              </div>
+              <h3>The Real-World Problem</h3>
+              <p>
+                Driver drowsiness, prolonged distraction, and handheld phone interaction cause severe preventable
+                collisions. Yet many monitoring platforms demand costly infrared hardware or stream sensitive cabin video
+                to remote servers, introducing latency and biometric privacy risk.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="icon-box icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8" />
+                  <path d="M12 17v4" />
+                </svg>
+              </div>
+              <h3>The DriveGuard Solution</h3>
+              <p>
+                DriveGuard combines pretrained YuNet, SFace, MediaPipe Face Landmarker, and YOLO11n (<code>480&times;480</code>) ONNX
+                pipelines on CPU with personalized per-driver calibration, explainable multi-signal risk fusion, stateful
+                5s/15s interventions, and full SQLite session analytics.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="icon-box icon-emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <h3>Local-First Privacy Model</h3>
+              <p>
+                Zero video frames leave the workstation and zero external API keys are needed. Biometric 128-D embeddings
+                are encrypted at rest with <strong>AES-256-GCM</strong> using an external persistent key outside the repo
+                and database, strictly isolated from unencrypted operational SQLite tables.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Core Features -->
+      <section id="features" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Core Capabilities</span>
+            <h2>Eight Integrated Safety &amp; Analytics Modules</h2>
+            <p>
+              Designed around a single shared webcam capture thread and modular FastAPI + React architecture.
+            </p>
+          </div>
+
+          <div class="grid-4">
+            <article class="feature-card reveal">
+              <div class="feature-top">
+                <span class="feature-num">01</span>
+                <span class="badge-pill">MediaPipe 478-pt</span>
+              </div>
+              <h3>Fatigue Detection</h3>
+              <p>
+                Personalized baseline EAR &amp; MAR calibration tracks blink duration, prolonged eye closure (&ge;1.2s),
+                sustained yawns, and valid-clock PERCLOS decay with natural recovery.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-top">
+                <span class="feature-num">02</span>
+                <span class="badge-pill">Calibrated Pose</span>
+              </div>
+              <h3>Distraction Monitoring</h3>
+              <p>
+                Measures yaw, pitch, and roll relative to each driver's calibrated neutral head posture to flag sustained
+                looking away (&ge;2.0s), repeated head nods, and driver absence.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-top">
+                <span class="feature-num">03</span>
+                <span class="badge-pill">480&times;480 ONNX</span>
+              </div>
+              <h3>Phone Activity Detection</h3>
+              <p>
+                YOLO11n CPU detection (<code>2.5 Hz</code>) paired with spatial phone-to-face proximity and temporal windows separates
+                dashboard-mounted phones from suspected handheld usage.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-top">
+                <span class="feature-num">04</span>
+                <span class="badge-pill">AES-256-GCM</span>
+              </div>
+              <h3>Biometric Auth &amp; Liveness</h3>
+              <p>
+                YuNet + SFace <code>128-D</code> identity matching gated behind explicit consent, randomized blink/head-turn challenge
+                liveness, sharpness/blur checks, and periodic identity reconfirmation.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-top">
+                <span class="feature-num">05</span>
+                <span class="badge-pill">0&ndash;100 Heuristic</span>
+              </div>
+              <h3>Multi-Signal Risk Fusion</h3>
+              <p>
+                Combines fatigue (<code>0.45</code>), attention (<code>0.35</code>), and phone activity (<code>0.20</code>) with hysteresis and transparent
+                risk factors while freezing timers when face tracking is lost.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-top">
+                <span class="feature-num">06</span>
+                <span class="badge-pill">5s / 15s / Severe</span>
+              </div>
+              <h3>Stateful Safety Alerts</h3>
+              <p>
+                Suppresses noise during 0&ndash;5s, triggers an audible buzzer at 5s of continuous unsafe behavior, escalates
+                to a rest intervention at 15s, and raises severe closure warnings immediately.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-top">
+                <span class="feature-num">07</span>
+                <span class="badge-pill">Parked Only</span>
+              </div>
+              <h3>Head-Controlled Snake</h3>
+              <p>
+                Optional <code>16&times;16</code> (10-apple) break activity unlocked only after explicit parked confirmation and camera
+                handover. Designed strictly for breaks &mdash; never certifies fitness to drive.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-top">
+                <span class="feature-num">08</span>
+                <span class="badge-pill">WAL SQLite + CSV</span>
+              </div>
+              <h3>Analytics &amp; Reporting</h3>
+              <p>
+                Coalesced SQLite persistence records sessions, incidents (<em>Unresolved at Session End</em> honesty), alert audit
+                trails, risk timelines, Recharts visualizations, and CSV exports.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Application Gallery -->
+      <section id="gallery" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Application Gallery</span>
+            <h2>Genuine DriveGuard Interface Walkthrough</h2>
+            <p>
+              Captured from the live React + FastAPI application in light mode on an isolated profile. Click any screenshot to inspect full screen.
+            </p>
+          </div>
+
+          <div class="gallery-grid">
+            <figure class="shot-card reveal">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="assets/screenshots/01_landing_page.png"
+                data-lightbox-title="Landing Page — Product Positioning & Local Privacy Architecture"
+              >
+                <span class="shot-media">
+                  <img
+                    src="assets/screenshots/01_landing_page.png"
+                    alt="DriveGuard Landing Page showing headline, CTAs, and protection architecture schematic"
+                    loading="lazy"
+                  />
+                  <span class="shot-zoom" aria-hidden="true">Expand</span>
+                </span>
+              </button>
+              <figcaption>
+                <strong>1. Landing Page</strong>
+                <span>Two-column hero, capability highlights, and 4-step workflow overview.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card reveal">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="assets/screenshots/02_dashboard.png"
+                data-lightbox-title="Safety Overview Dashboard — Account KPIs & Runtime Readiness"
+              >
+                <span class="shot-media">
+                  <img
+                    src="assets/screenshots/02_dashboard.png"
+                    alt="DriveGuard Safety Overview Dashboard displaying KPI cards and camera readiness status"
+                    loading="lazy"
+                  />
+                  <span class="shot-zoom" aria-hidden="true">Expand</span>
+                </span>
+              </button>
+              <figcaption>
+                <strong>2. Safety Overview Dashboard</strong>
+                <span>Session counts, monitored hours, driver profile readiness, and backend health.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card reveal">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="assets/screenshots/03_live_monitoring.png"
+                data-lightbox-title="Live Safety Monitoring — Standby Telemetry, Risk Gauge & Alert Stream"
+              >
+                <span class="shot-media">
+                  <img
+                    src="assets/screenshots/03_live_monitoring.png"
+                    alt="DriveGuard Live Safety Monitoring screen showing camera standby panel, risk score gauge, and telemetry cards"
+                    loading="lazy"
+                  />
+                  <span class="shot-zoom" aria-hidden="true">Expand</span>
+                </span>
+              </button>
+              <figcaption>
+                <strong>3. Live Safety Monitoring</strong>
+                <span>Dual WebSocket stream HUD, adaptive risk gauge, active alerts, and fatigue/attention/phone cards.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card reveal">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="assets/screenshots/04_safety_analytics.png"
+                data-lightbox-title="Safety Analytics — Recharts Risk Trends, Incident Breakdown & Filters"
+              >
+                <span class="shot-media">
+                  <img
+                    src="assets/screenshots/04_safety_analytics.png"
+                    alt="DriveGuard Safety Analytics page with driver filters, summary cards, and chart containers"
+                    loading="lazy"
+                  />
+                  <span class="shot-zoom" aria-hidden="true">Expand</span>
+                </span>
+              </button>
+              <figcaption>
+                <strong>4. Safety Analytics</strong>
+                <span>Driver and date-range filters, risk distribution donut, trend charts, and rest history.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. System Architecture -->
+      <section id="architecture" class="section section-alt">
+        <div class="container">
+          <div class="section-head section-head-row">
+            <div class="section-head-copy">
+              <span class="section-tag">System Architecture</span>
+              <h2>Five-Layer Offline CPU Pipeline</h2>
+              <p>
+                Decoupled camera capture, single-pass facial landmarks, stateful safety engine, and AES-256-GCM biometric vault.
+              </p>
+            </div>
+            <a class="btn btn-primary btn-md arch-cta" href="architecture.html">
+              Open Interactive Diagram &rarr;
+            </a>
+          </div>
+
+          <div class="arch-frame reveal">
+            <button
+              type="button"
+              class="shot-trigger arch-trigger"
+              data-lightbox-src="assets/images/architecture.png"
+              data-lightbox-title="DriveGuard System Architecture (Click Interactive Diagram button for zoom/route viewer)"
+            >
+              <img
+                src="assets/images/architecture.png"
+                alt="DriveGuard 5-layer system architecture diagram showing React UI, FastAPI/WebSockets, Local AI models, Safety Decision Engine, and Storage Security"
+                loading="lazy"
+              />
+            </button>
+            <div class="arch-legend">
+              <span><strong>Layer 1:</strong> React SPA (:5173)</span>
+              <span><strong>Layer 2:</strong> FastAPI + WebSockets + CameraPipeline (:8000)</span>
+              <span><strong>Layer 3:</strong> YuNet, SFace, MediaPipe (478-pt) &amp; YOLO11n (<code>480&times;480</code>)</span>
+              <span><strong>Layer 4:</strong> Risk Fusion, 5s/15s/Severe Alerts &amp; Parked Snake</span>
+              <span><strong>Layer 5:</strong> WAL SQLite + External-Key AES-256-GCM Vault</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Technical Stack -->
+      <section id="stack" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Technical Stack</span>
+            <h2>Implemented Libraries &amp; Infrastructure</h2>
+            <p>
+              Every dependency pinned and verified across backend and frontend tests.
+            </p>
+          </div>
+
+          <div class="stack-grid">
+            <article class="stack-card reveal">
+              <h3>Frontend</h3>
+              <div class="chip-wrap">
+                <span class="tech-chip">React 19</span>
+                <span class="tech-chip">TypeScript 5.9</span>
+                <span class="tech-chip">Vite 8.4</span>
+                <span class="tech-chip">Tailwind CSS v4</span>
+                <span class="tech-chip">TanStack Query</span>
+                <span class="tech-chip">React Router 7</span>
+                <span class="tech-chip">Recharts</span>
+                <span class="tech-chip">Framer Motion</span>
+                <span class="tech-chip">Radix UI</span>
+              </div>
+            </article>
+
+            <article class="stack-card reveal">
+              <h3>Backend &amp; Streaming</h3>
+              <div class="chip-wrap">
+                <span class="tech-chip">Python 3.12</span>
+                <span class="tech-chip">FastAPI 0.168</span>
+                <span class="tech-chip">Uvicorn 0.56</span>
+                <span class="tech-chip">WebSockets 17.4</span>
+                <span class="tech-chip">Pydantic</span>
+                <span class="tech-chip">Double-Submit CSRF</span>
+              </div>
+            </article>
+
+            <article class="stack-card reveal">
+              <h3>Computer Vision &amp; AI</h3>
+              <div class="chip-wrap">
+                <span class="tech-chip">OpenCV Contrib 5.1</span>
+                <span class="tech-chip">MediaPipe 1.4.0</span>
+                <span class="tech-chip">YuNet ONNX</span>
+                <span class="tech-chip">SFace ONNX</span>
+                <span class="tech-chip">YOLO11n ONNX (480&times;480)</span>
+                <span class="tech-chip">NumPy 2.5</span>
+              </div>
+            </article>
+
+            <article class="stack-card reveal">
+              <h3>Storage, Security &amp; QA</h3>
+              <div class="chip-wrap">
+                <span class="tech-chip">SQLite (WAL Mode)</span>
+                <span class="tech-chip">SQLAlchemy 2.1</span>
+                <span class="tech-chip">Alembic 1.20</span>
+                <span class="tech-chip">Argon2id (argon2-cffi)</span>
+                <span class="tech-chip">AES-256-GCM (cryptography)</span>
+                <span class="tech-chip">Pytest (99) &amp; Node Test (5)</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Evaluation & Performance -->
+      <section id="evaluation" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Evaluation &amp; Performance</span>
+            <h2>Verified Offline Benchmarks &amp; Honest Scope</h2>
+            <p>
+              Measured from reproducible evaluation runs on an Intel Core i5-7200U (4 logical threads, CPU-only). Metrics reflect dataset benchmarks and controlled scenarios, not clinical validation.
+            </p>
+          </div>
+
+          <div class="eval-layout">
+            <div class="card eval-table-card reveal">
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Benchmark / Check</th>
+                      <th>Measured Result</th>
+                      <th>Scope / Dataset</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>YuNet Face Detection</strong></td>
+                      <td><span class="metric-em">100.00%</span> detection (7.81 ms avg)</td>
+                      <td>400 AT&amp;T ORL facial images</td>
+                    </tr>
+                    <tr>
+                      <td><strong>MediaPipe Landmarks</strong></td>
+                      <td><span class="metric-em">99.75%</span> extraction (16.86 ms avg)</td>
+                      <td>400 AT&amp;T ORL images (478 landmarks)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>SFace Verification</strong></td>
+                      <td><span class="metric-em">96.47%</span> accuracy (100% GAR, 6.00% FAR)</td>
+                      <td>340 probes (cos &ge; 0.363)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Phone Recall &amp; F1 (480&times;480)</strong></td>
+                      <td>Recall <span class="metric-em">25% &rarr; 62.5%</span> &bull; F1 <span class="metric-em">40% &rarr; 71.43%</span></td>
+                      <td>Held-out 8 GT phone boxes (prec 100% &rarr; 83.33%)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Distractor False Positives</strong></td>
+                      <td><span class="metric-em">0.00%</span> (0 / 123 COCO + 0 / 21 unseen neg)</td>
+                      <td>COCO128 + non-phone held-out scenes</td>
+                    </tr>
+                    <tr>
+                      <td><strong>60s Sustained CPU Run</strong></td>
+                      <td><span class="metric-em">20.0 FPS</span> loop &bull; 11.22 Hz facial &bull; 2.50 Hz YOLO</td>
+                      <td>17.32% avg CPU &bull; 442.63 MB peak RAM</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Missing-Driver Safety</strong></td>
+                      <td><span class="metric-em">0 / 69</span> misleading LOW states; 7 / 7 checks</td>
+                      <td>67 zero-person COCO + 2 cabins + recovery</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Automated Test Suites</strong></td>
+                      <td><span class="metric-em">99 / 99</span> backend + <span class="metric-em">5 / 5</span> frontend passed</td>
+                      <td>Isolated <code>tmp_path</code> + <code>node --test</code> + <code>pip check</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <aside class="card limitations-card reveal">
+              <h3>Documented Limitations</h3>
+              <ul class="limit-list">
+                <li>
+                  <strong>Illumination &amp; Glare:</strong> Simulated 0.35x low light lowers held-out phone recall from
+                  62.5% to 37.5%; harsh glare and dark occlusion remain challenging without IR illumination.
+                </li>
+                <li>
+                  <strong>Occlusion &amp; Anti-Spoofing:</strong> Opaque sunglasses or extreme profile angles trigger safe
+                  <code>NO_FACE</code> fallback; active blink/turn liveness is not evaluated against HD video replay or deepfakes.
+                </li>
+                <li>
+                  <strong>External Corpora Scope:</strong> Multi-GB clinical video datasets (YawDD, NTHU-DDD) were skipped;
+                  fatigue and attention rules rely on controlled unit checks plus user-confirmed live webcam sessions.
+                </li>
+                <li>
+                  <strong>Storage Separation:</strong> <code>data/biometrics/*.json</code> embeddings are AES-256-GCM encrypted, while
+                  <code>safedrive.db</code> and geometric calibrations remain unencrypted locally (host OS encryption recommended).
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Optional Demo Video (stays hidden until a real YouTube URL is set in script.js / data-youtube-url) -->
+      <section id="demo-video" class="section" data-youtube-url="" hidden>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Walkthrough</span>
+            <h2>Recorded Local System Demonstration</h2>
+            <p>End-to-end local webcam walkthrough captured on standard CPU hardware.</p>
+          </div>
+          <div class="video-shell">
+            <div class="video-aspect" data-video-mount></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Getting Started -->
+      <section id="getting-started" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Getting Started</span>
+            <h2>Run DriveGuard Locally</h2>
+            <p>
+              Requires Python 3.12, Node.js 24.x, a standard webcam, and zero external API keys.
+            </p>
+          </div>
+
+          <div class="setup-grid">
+            <div class="card code-card reveal">
+              <div class="code-card-head">
+                <div>
+                  <h3>Quick Local Setup (PowerShell)</h3>
+                  <p class="code-subtitle">Verified commands from the consolidated technical guide</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy-target="#setup-commands">
+                  Copy Commands
+                </button>
+              </div>
+              <pre><code id="setup-commands"># 1. Clone and enter the repository
+git clone https://github.com/atharva-0605/DriveGuard.git
+cd DriveGuard
+
+# 2. Setup Python 3.12 environment &amp; frontend packages
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+Push-Location frontend; npm ci; Pop-Location
+
+# 3. Download &amp; verify all 4 local AI models + create AES biometric key
+.\.venv\Scripts\python.exe scripts\download_models.py
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe scripts\migrate_biometrics.py --init-key
+.\.venv\Scripts\python.exe scripts\migrate_biometrics.py --status
+
+# 4. Run Backend (:8000) &amp; Frontend (:5173) in separate terminals
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+Push-Location frontend; npm run dev; Pop-Location</code></pre>
+            </div>
+
+            <div class="card docs-card reveal">
+              <h3>Technical Resources</h3>
+              <p class="docs-intro">
+                Full architecture diagrams, security audits, and dataset citations live inside the repository:
+              </p>
+              <div class="resource-links">
+                <a class="resource-link" href="architecture.html">
+                  <span>Interactive Architecture Viewer</span>
+                  <span>Open &rarr;</span>
+                </a>
+                <a
+                  class="resource-link"
+                  href="https://github.com/atharva-0605/DriveGuard/blob/main/docs/TECHNICAL_DOCUMENTATION.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Technical Documentation</span>
+                  <span>GitHub &rarr;</span>
+                </a>
+                <a
+                  class="resource-link"
+                  href="https://github.com/atharva-0605/DriveGuard/blob/main/docs/EVALUATION_REPORT.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Evaluation &amp; Robustness Report</span>
+                  <span>GitHub &rarr;</span>
+                </a>
+                <a
+                  class="resource-link"
+                  href="https://github.com/atharva-0605/DriveGuard/blob/main/docs/BIOMETRIC_SECURITY.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Biometric Encryption &amp; Key Guide</span>
+                  <span>GitHub &rarr;</span>
+                </a>
+                <a
+                  class="resource-link"
+                  href="https://github.com/atharva-0605/DriveGuard/blob/main/docs/DEPLOYMENT_FEASIBILITY_REPORT.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Free Cloud Deployment Audit</span>
+                  <span>GitHub &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="footer-brand">
+            <strong>DriveGuard</strong> &mdash; Proactive Driver Safety System
+          </div>
+          <p class="footer-meta">
+            Built by <strong>Atharva Pawar</strong> (AI &amp; Data Science Undergraduate) &bull; Academic AI/ML Engineering Portfolio Prototype
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="architecture.html">Architecture</a>
+          <a href="https://github.com/atharva-0605/DriveGuard" target="_blank" rel="noopener noreferrer">DriveGuard Repo</a>
+          <a href="https://github.com/atharva-0605" target="_blank" rel="noopener noreferrer">github.com/atharva-0605</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Expandable Screenshot Viewer -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <div class="lightbox-panel">
+        <div class="lightbox-bar">
+          <span id="lightbox-caption" class="lightbox-title"></span>
+          <button type="button" class="lightbox-close" aria-label="Close image preview" data-lightbox-close>
+            &times;
+          </button>
+        </div>
+        <div class="lightbox-body">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

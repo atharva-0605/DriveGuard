@@ -63,6 +63,8 @@ data/*
 *.png
 !docs/images/architecture.png
 !docs/screenshots/*.png
+!showcase/assets/images/*.png
+!showcase/assets/screenshots/*.png
 !evaluation/results/charts/*.png
 *.bmp
 *.webp
