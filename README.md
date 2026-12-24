@@ -4,6 +4,7 @@
 
 *Detect. Monitor. Protect. Prevent.*
 
+[![Live Showcase](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://atharva-0605.github.io/DriveGuard/)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -13,9 +14,9 @@
 ![Encryption](https://img.shields.io/badge/Biometrics-AES--256--GCM-DC2626?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Academic%20Portfolio%20Prototype-0EA5E9?style=for-the-badge)
 
-**[Interactive Architecture](architecture.html)** • **[Technical Documentation](docs/TECHNICAL_DOCUMENTATION.md)** • **[Evaluation Report](docs/EVALUATION_REPORT.md)**
+**[Live Showcase](https://atharva-0605.github.io/DriveGuard/)** • **[Interactive Architecture](https://atharva-0605.github.io/DriveGuard/architecture.html)** • **[Technical Documentation](docs/TECHNICAL_DOCUMENTATION.md)** • **[Evaluation Report](docs/EVALUATION_REPORT.md)**
 
-*Runs 100% locally on standard CPU hardware using local pretrained models with zero cloud dependencies or external API keys.*
+*The public showcase presents project features, screenshots, interactive architecture, and evaluation results; actual real-time AI monitoring runs 100% locally on standard CPU hardware with zero cloud dependencies or external API keys.*
 
 </div>
 
@@ -75,7 +76,7 @@ Every core workflow—camera capture, identity gating, fatigue and head-pose est
 
 ![DriveGuard System Architecture](docs/images/architecture.png)
 
-Open [architecture.html](architecture.html) directly in any modern browser for interactive zoom, route inspection, and light/dark viewing.
+Explore the **[Interactive Architecture Viewer](https://atharva-0605.github.io/DriveGuard/architecture.html)** online (or open local [architecture.html](architecture.html)) for interactive zoom, route inspection, and light/dark viewing.
 
 1. **User & Presentation Layer**: React/TypeScript SPA handling enrollment, live webcam monitoring, parked Snake rest breaks, analytics charts, and CSV exports.
 2. **Backend & Communication Layer**: Shared thread-safe `CameraPipeline` (`640×480 @ 20 FPS`), CSRF-protected FastAPI REST endpoints, `RuntimeCoordinator`, and dual JSON/JPEG WebSocket streams.
@@ -112,6 +113,7 @@ See the [Evaluation Report](docs/EVALUATION_REPORT.md) for complete sample count
 | [Evaluation Report](docs/EVALUATION_REPORT.md) | Model accuracy, phone detection improvement, performance benchmarks and robustness testing |
 | [Biometric Security](docs/BIOMETRIC_SECURITY.md) | `AES-256-GCM` encryption, key management, migration and privacy boundaries |
 | [Final Validation Report](docs/FINAL_VALIDATION_REPORT.md) | Regression testing, manual verification and project readiness |
+| [Deployment Feasibility Report](docs/DEPLOYMENT_FEASIBILITY_REPORT.md) | Free-tier cloud hosting audit, architectural blockers and hybrid Edge-AI roadmap |
 | [Datasets](evaluation/DATASETS.md) | Evaluation datasets, sources and usage |
 
 ---
