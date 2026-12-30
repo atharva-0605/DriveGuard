@@ -1,126 +1,146 @@
-<div align="center">
+# DriveGuard
 
-# DriveGuard — Proactive Driver Safety System
+A local, CPU-first driver safety monitoring and analytics web application built with React, TypeScript, FastAPI, OpenCV, MediaPipe, and YOLO11n.
 
-*Detect. Monitor. Protect. Prevent.*
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-MediaPipe%20%E2%80%A2%20YOLO11n-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
 
-[![Live Showcase](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://atharva-0605.github.io/DriveGuard/)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Computer%20Vision](https://img.shields.io/badge/Computer%20Vision-OpenCV%20%E2%80%A2%20MediaPipe%20%E2%80%A2%20YOLO11n-6366F1?style=for-the-badge)
-![Local%20AI](https://img.shields.io/badge/Local%20AI-100%25%20CPU%20%E2%80%A2%20No%20API%20Keys-059669?style=for-the-badge)
-![Encryption](https://img.shields.io/badge/Biometrics-AES--256--GCM-DC2626?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Academic%20Portfolio%20Prototype-0EA5E9?style=for-the-badge)
+**[Live Showcase (GitHub Pages)](https://atharva-0605.github.io/DriveGuard/)**
 
-**[Live Showcase](https://atharva-0605.github.io/DriveGuard/)** • **[Interactive Architecture](https://atharva-0605.github.io/DriveGuard/architecture.html)** • **[Technical Documentation](docs/TECHNICAL_DOCUMENTATION.md)** • **[Evaluation Report](docs/EVALUATION_REPORT.md)**
-
-*The public showcase presents project features, screenshots, interactive architecture, and evaluation results; actual real-time AI monitoring runs 100% locally on standard CPU hardware with zero cloud dependencies or external API keys.*
-
-</div>
+> GitHub Pages hosts a static project showcase (overview, screenshots, interactive architecture, and benchmarks). Real-time webcam monitoring, AI inference, alerts, and local persistence run exclusively on the user's machine with no cloud services or external API keys.
 
 ---
 
-## About
+## Overview
 
-Driver fatigue, visual distraction, and handheld mobile phone usage remain major contributors to preventable road incidents, yet many safety systems depend on specialized hardware or cloud video streams that add latency and biometric privacy exposure. **DriveGuard** addresses these challenges with a real-time, CPU-first monitoring pipeline combining pretrained computer vision inference, driver-personalized calibration, and adaptive multi-signal risk scoring.
+DriveGuard explores how driver fatigue, distraction, and handheld phone interaction can be monitored on standard CPU-only hardware without streaming raw webcam video to the cloud. The application combines pretrained computer vision models, per-driver baseline calibration, multi-signal risk scoring, stateful alerts, and local analytics inside a React + FastAPI stack.
 
-Every core workflow—camera capture, identity gating, fatigue and head-pose estimation, phone activity tracking, stateful safety alerts, parked rest breaks, and analytics persistence—executes locally with clear safety and privacy boundaries. Driver facial embeddings are encrypted at rest with **AES-256-GCM** using an external persistent key outside the repository and database, while SQLite operational records and geometric calibration baselines remain cleanly separated locally.
-
-> **Scope Notice:** DriveGuard is an academic AI engineering portfolio prototype, not a certified automotive safety system or clinical diagnostic tool. Pretrained open-source vision models are used for inference without claiming guaranteed accident prevention, autonomous vehicle control, or fitness-to-drive certification.
-
----
+Stored `128-D` facial embeddings are encrypted at rest with `AES-256-GCM` using an external persistent key outside the repository and database. Operational records (sessions, incidents, risk snapshots, and break logs) remain in a local SQLite database (`WAL` mode).
 
 ## Key Features
 
-- **Biometric Authentication & Challenge Liveness** — Pretrained YuNet face detection and SFace `128-D` embeddings verify enrolled drivers after explicit consent (supporting simple numeric IDs like `1`, `2`, `3` or alphanumeric IDs with readable API validation), paired with randomized blink/yaw challenge liveness and periodic identity reconfirmation.
-- **Personalized Fatigue Detection** — Calibrates driver-specific EAR and MAR baselines to track blinks, prolonged eye closure, sustained yawning, and time-weighted PERCLOS decay on CPU.
-- **Attention & Head-Pose Monitoring** — Uses single-pass MediaPipe (`478` landmarks) calibrated to a driver's neutral posture to detect sustained looking away, repeated head nodding, and driver absence.
-- **Optimized Phone Activity Detection** — Runs pretrained YOLO11n ONNX at `480×480` alongside spatial phone-to-face proximity and temporal filtering to distinguish mounted phones from suspected handheld usage.
-- **Explainable Multi-Signal Risk & Recovery** — Computes a weighted `0–100` heuristic risk index (`Fatigue`, `Attention`, `Phone Activity`) with hysteresis and tracking-loss timer freezing so missing frames never yield misleading safe states.
-- **Stateful Safety Alerts & `5s` / `15s` Interventions** — Triggers an audible buzzer after `5s` of continuous unsafe behavior and a rest-break notification at `15s`, while issuing immediate alerts for severe events such as prolonged eye closure.
-- **Parked-Only Snake Rest Challenge (`10`-Point Target)** — Launches a `16×16` head-controlled Snake break game only after explicit parked confirmation and monitoring shutdown; never treated as fitness-to-drive certification.
-- **Analytics Dashboard, History & CSV Exports** — Tracks historical sessions, incidents, risk timelines, and rest breaks with interactive Recharts visualizations and downloadable reports.
-- **AES-256-GCM Encrypted Biometrics** — Protects stored facial embeddings using authenticated encryption with `driver_id`-bound AAD and external OS-level key management.
+- **Driver Authentication & Challenge Liveness:** YuNet face detection and SFace `128-D` recognition gate monitoring after explicit consent, paired with randomized blink/yaw liveness checks and periodic reconfirmation.
+- **Personalized Fatigue Detection:** Calibrates per-driver EAR and MAR baselines to monitor blinks, prolonged eye closure, sustained yawning, and time-weighted PERCLOS decay.
+- **Attention & Head-Pose Monitoring:** Single-pass MediaPipe Face Landmarker (`478` landmarks) calibrated to neutral posture detects sustained looking away, repeated head nods, and driver absence.
+- **Phone Activity Detection:** YOLO11n ONNX at `480×480` combined with spatial proximity and temporal filtering separates mounted phones from suspected handheld use.
+- **Multi-Signal Risk & Recovery:** Weighted `0–100` heuristic risk score (`0.45` fatigue, `0.35` attention, `0.20` phone) with hysteresis and tracking-loss timer freezing so missing frames never report misleading safe states.
+- **Stateful Safety Alerts:** Triggers an audible buzzer after `5s` of continuous unsafe behavior and a rest-break notification after `15s`, while issuing immediate alerts for severe events such as prolonged eye closure.
+- **Parked-Only Snake Rest Challenge:** Optional `16×16` head-controlled Snake break game (`10`-apple target) available only after explicit parked confirmation and monitoring shutdown. Completing it never resumes monitoring or assesses fitness to drive.
+- **Analytics & Reports:** Session history, incident logs, risk timelines, rest-break history, Recharts visualizations, and CSV exports.
+- **Encrypted Biometric Vault:** `AES-256-GCM` authenticated encryption with `driver_id`-bound AAD, random 12-byte nonces, and fail-closed external key management.
 
----
+## Screenshots
+
+| Landing Page | Safety Overview Dashboard |
+| :---: | :---: |
+| ![DriveGuard Landing Page](showcase/assets/screenshots/01_landing_page.png) | ![DriveGuard Safety Overview Dashboard](showcase/assets/screenshots/02_dashboard.png) |
+
+| Live Safety Monitoring | Safety Analytics |
+| :---: | :---: |
+| ![DriveGuard Live Safety Monitoring](showcase/assets/screenshots/03_live_monitoring.png) | ![DriveGuard Safety Analytics](showcase/assets/screenshots/04_safety_analytics.png) |
+
+## Architecture
+
+![DriveGuard System Architecture](showcase/assets/images/architecture.png)
+
+Open the **[Interactive Architecture Viewer](https://atharva-0605.github.io/DriveGuard/architecture.html)** (local file: `showcase/architecture.html`) for pan/zoom, route inspection, and light/dark themes.
+
+The system is organized into five local layers: React/TypeScript UI (`:5173`), FastAPI REST + WebSocket backend (`:8000`) sharing a single `CameraPipeline` (`640×480 @ 20 FPS`), CPU vision inference (YuNet, SFace, MediaPipe, YOLO11n), risk/alert orchestration with coalesced persistence, and isolated local storage (`AES-256-GCM` biometrics, SQLite operational tables, calibration JSONs, and pretrained weights).
 
 ## Technology Stack
 
 | Layer | Technologies |
-|---|---|
-| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, Recharts, Framer Motion, Radix UI |
-| **Backend & Communication** | FastAPI, Uvicorn, WebSockets (`/telemetry` JSON & `/preview` binary JPEG), Pydantic, Python `3.12` |
-| **Computer Vision & AI** | OpenCV (`5.1.0`), MediaPipe Face Landmarker (`478` landmarks), YuNet & SFace ONNX, YOLO11n ONNX (`480×480`), NumPy |
-| **Safety Intelligence** | `MultiSignalRiskEngine` (`0–100` fusion & hysteresis), `IntelligentSafetyAlertService` (`5s`/`15s`/severe), non-blocking audio queue |
-| **Database & Persistence** | SQLite (`WAL` mode, 9 relational tables), SQLAlchemy `2.x`, Alembic migrations, background `PersistenceCoordinator` |
-| **Security & Privacy** | Argon2id (`argon2-cffi`), SHA-256 opaque session tokens (`HttpOnly` cookie + CSRF), `cryptography` (`AES-256-GCM`) |
-| **Testing & Evaluation** | Pytest (`102` backend tests), Node.js test runner (`7` frontend tests), ESLint, `tsc`, offline dataset & robustness benchmarks |
-
----
-
-## Application Screenshots
-
-| Landing Page | Safety Overview Dashboard |
-| :---: | :---: |
-| ![DriveGuard Landing Page](docs/screenshots/01_landing_page.png) | ![DriveGuard Safety Overview Dashboard](docs/screenshots/02_dashboard.png) |
-
-| Live Safety Monitoring | Safety Analytics |
-| :---: | :---: |
-| ![DriveGuard Live Safety Monitoring](docs/screenshots/03_live_monitoring.png) | ![DriveGuard Safety Analytics](docs/screenshots/04_safety_analytics.png) |
-
----
-
-## System Architecture
-
-![DriveGuard System Architecture](docs/images/architecture.png)
-
-Explore the **[Interactive Architecture Viewer](https://atharva-0605.github.io/DriveGuard/architecture.html)** online (or open local [architecture.html](architecture.html)) for interactive zoom, route inspection, and light/dark viewing.
-
-1. **User & Presentation Layer**: React/TypeScript SPA handling enrollment, live webcam monitoring, parked Snake rest breaks, analytics charts, and CSV exports.
-2. **Backend & Communication Layer**: Shared thread-safe `CameraPipeline` (`640×480 @ 20 FPS`), CSRF-protected FastAPI REST endpoints, `RuntimeCoordinator`, and dual JSON/JPEG WebSocket streams.
-3. **Computer Vision & AI Intelligence Layer**: Local CPU inference combining OpenCV preprocessing, YOLO11n (`480×480 @ 2.5 Hz`), single-pass MediaPipe landmarks, and YuNet/SFace liveness.
-4. **Safety Decision & Intervention Layer**: Multi-signal risk fusion, `NO_FACE` timer-freeze guards, stateful `5s`/`15s`/severe alerting, parked-only Snake challenge handover, and coalesced session recording.
-5. **Local Data Storage & Security Layer**: External `256-bit` key + `AES-256-GCM` encrypted `data/biometrics/*.json`, isolated from unencrypted `SQLite` operational tables, local calibration JSON baselines, and local pretrained weights.
-
----
+| --- | --- |
+| **Frontend** | React 19, TypeScript 5.9, Vite 8, Tailwind CSS 4, TanStack Query, React Router, Recharts, Framer Motion, Radix UI |
+| **Backend** | Python 3.12, FastAPI, Uvicorn, WebSockets (`/telemetry` JSON & `/preview` JPEG), Pydantic |
+| **Computer Vision** | OpenCV 5.1, MediaPipe Face Landmarker (`478` landmarks), YuNet & SFace ONNX, YOLO11n ONNX (`480×480`), NumPy |
+| **Database & Persistence** | SQLite (`WAL` mode, 9 tables), SQLAlchemy 2.x, Alembic migrations, background write coalescing |
+| **Security** | Argon2id (`argon2-cffi`), SHA-256 opaque session tokens (`HttpOnly` cookie + CSRF), `cryptography` (`AES-256-GCM`) |
+| **Testing** | Pytest (`102` backend tests), Node.js test runner (`7` frontend tests), ESLint, `tsc` |
 
 ## Evaluation Highlights
 
-All benchmarks below come from dataset-specific evaluations, controlled pipeline scenarios, and local `Intel Core i5-7200U` CPU profiling rather than universal clinical or on-road guarantees. On the held-out real phone split (`8` annotated phone boxes across `6` positive scenes + `21` unseen negatives), upgrading YOLO11n inference from `320×320` to `480×480` increased recall (`25% -> 62.5%`) and F1 (`40% -> 71.43%`) while precision shifted from `100%` to `83.33%` (`0/123` COCO128 distractor false positives).
+All results come from offline dataset evaluations, controlled pipeline scenarios, and local `Intel Core i5-7200U` CPU profiling.
 
-| Metric | Result |
-|---|---|
-| **YuNet Face Detection** | `100%` detection rate on `400` ORL images |
-| **MediaPipe Landmark Extraction** | `99.75%` on evaluated images |
-| **SFace Verification Accuracy** | `96.47%` (`340` probes; threshold `0.363`) |
-| **Phone Detection Recall** | Improved from `25%` to `62.5%` (`8` held-out phone boxes) |
-| **Phone Detection F1 Score** | Improved from `40%` to `71.43%` (precision `100% -> 83.33%`) |
-| **Camera Processing Pace** | `20 FPS` (`11.22 Hz` facial / `2.5 Hz` YOLO on `i5-7200U` CPU) |
-| **Missing-Driver Robustness** | `0/69` misleading safe states (`0/67` COCO + `0/2` cabins) |
-| **Automated Testing** | `102` backend + `7` frontend tests passed |
+| Metric | Result | Scope |
+| --- | --- | --- |
+| **YuNet Face Detection** | `100.00%` (`7.81 ms` avg) | `400` AT&T ORL images |
+| **MediaPipe Landmarks** | `99.75%` (`16.86 ms` avg) | `400` AT&T ORL images |
+| **SFace Verification** | `96.47%` accuracy (`100%` GAR, `6.00%` FAR) | `340` probes (`cos >= 0.363`) |
+| **Phone Detection (`320→480`)** | Recall `25% → 62.5%`, F1 `40% → 71.43%` | `8` held-out phone boxes (`0/123` COCO distractor FP) |
+| **60s CPU Runtime** | `20.0 FPS` loop, `11.22 Hz` facial, `2.50 Hz` YOLO | `17.32%` avg CPU, `442.63 MB` peak RAM |
+| **Missing-Driver Safety** | `0/69` misleading `LOW` states | `67` zero-person COCO + `2` cabins |
+| **Automated Tests** | `102` backend + `7` frontend passed | Isolated temp storage + `node --test` |
 
-See the [Evaluation Report](docs/EVALUATION_REPORT.md) for complete sample counts, tuning sweeps, FAR/FRR metrics, 60-second CPU/RAM utilization benchmarks, and robustness limitations.
+Full methodology, parameter sweeps, robustness tests, charts, and reproduction commands are in [docs/evaluation.md](docs/evaluation.md).
 
----
+## Local Setup
+
+### Prerequisites
+
+- Windows 10/11 (or Linux/macOS) with a local webcam (`CAMERA_INDEX=0`)
+- Python `3.12`
+- Node.js `24.x` and npm `11.x`
+- No GPU or external API keys required
+
+### Installation & Run
+
+1. **Create a Python virtual environment and install backend dependencies:**
+   ```powershell
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r backend/requirements.txt
+   ```
+   *(Linux/macOS: `python3.12 -m venv .venv && source .venv/bin/activate && pip install -r backend/requirements.txt`)*
+
+2. **Install frontend dependencies:**
+   ```powershell
+   Push-Location frontend
+   npm ci
+   Pop-Location
+   ```
+
+3. **Download and verify the four pretrained models (SHA-256 checked via `backend/models/manifest.json`):**
+   ```powershell
+   .\.venv\Scripts\python.exe scripts\download_models.py
+   ```
+
+4. **Create `.env` and initialize the external biometric encryption key:**
+   ```powershell
+   Copy-Item .env.example .env
+   .\.venv\Scripts\python.exe scripts\migrate_biometrics.py --init-key
+   .\.venv\Scripts\python.exe scripts\migrate_biometrics.py --status
+   ```
+   The key is stored outside the repository (`%LOCALAPPDATA%\DriveGuard\keys\biometric.key` on Windows, `~/.config/driveguard/keys/biometric.key` on Linux/macOS). Back it up securely before enrolling drivers; see [docs/biometric_security.md](docs/biometric_security.md).
+
+5. **Start the backend (`http://127.0.0.1:8000`, Swagger at `/docs`) and frontend (`http://localhost:5173`) in separate terminals:**
+   ```powershell
+   .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+   ```
+   ```powershell
+   Push-Location frontend
+   npm run dev
+   Pop-Location
+   ```
+
+*(API and WebSocket smoke verification is available via `scripts/api_smoke_demo.py`; additional modular CLI utilities live in `scripts/`.)*
+
+## Limitations & Responsible Use
+
+DriveGuard is an academic AI/Computer Vision prototype, not a certified automotive safety system or clinical diagnostic tool. Its heuristic risk score, alerts, and break prompts do not guarantee accident prevention, control a vehicle, or assess fitness to drive.
+
+- **Illumination & Occlusion:** Simulated low light (`0.35×`) cuts held-out phone recall from `62.5%` to `37.5%`; opaque sunglasses, severe glare, and extreme profiles degrade tracking and trigger safe `NO_FACE` fallback.
+- **Anti-Spoofing & Datasets:** Active blink/yaw liveness resists casual static photo attempts but is not evaluated against HD video-replay or deepfake attacks. Multi-GB clinical fatigue corpora (YawDD, NTHU-DDD) were not evaluated offline.
+- **Local Storage Boundary:** Only `data/biometrics/*.json` templates are encrypted at rest with `AES-256-GCM`; SQLite operational metadata (`data/database/safedrive.db`) and geometric calibration files remain unencrypted locally (OS full-disk encryption recommended).
 
 ## Documentation
 
-| Document | Description |
-|---|---|
-| [Technical Documentation](docs/TECHNICAL_DOCUMENTATION.md) | Complete project overview, architecture, implementation, API reference and setup instructions |
-| [Evaluation Report](docs/EVALUATION_REPORT.md) | Model accuracy, phone detection improvement, performance benchmarks and robustness testing |
-| [Biometric Security](docs/BIOMETRIC_SECURITY.md) | `AES-256-GCM` encryption, key management, migration and privacy boundaries |
-| [Final Validation Report](docs/FINAL_VALIDATION_REPORT.md) | Regression testing, manual verification and project readiness |
-| [Deployment Feasibility Report](docs/DEPLOYMENT_FEASIBILITY_REPORT.md) | Free-tier cloud hosting audit, architectural blockers and hybrid Edge-AI roadmap |
-| [Datasets](evaluation/DATASETS.md) | Evaluation datasets, sources and usage |
-
----
+- [Evaluation & Validation](docs/evaluation.md) — Dataset benchmarks, phone detection tuning, 60s CPU profiling, robustness results, automated test verification, and reproduction commands.
+- [Biometric Security](docs/biometric_security.md) — `AES-256-GCM` encryption design, external key management, migration CLI, backup/recovery, and threat model.
 
 ## Author
 
 **Atharva Pawar** — AI & Data Science Undergraduate  
 GitHub: [https://github.com/atharva-0605](https://github.com/atharva-0605)
-
-*Built as an academic AI/ML engineering portfolio project.*

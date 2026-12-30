@@ -105,7 +105,7 @@ def _render_report_markdown(metrics: dict[str, object]) -> str:
 | **Final (`{fin_m["input_size"]}×{fin_m["input_size"]}`, conf=`{fin_m["confidence_threshold"]:.2f}`)** | **`{fin_m["precision"] * 100:.2f}%`** | **`{fin_m["recall"] * 100:.2f}%`** | **`{fin_m["f1_score"] * 100:.2f}%`** | **`{fin_m["ap_50"] * 100:.2f}%`** | `{fin_m["tp"]} / {fin_m["fp"]} / {fin_m["fn"]}` | **`{fin_m["negative_fpr"] * 100:.2f}%`** | **`{dist123["final_480"]["false_positive_images"]}/123` (`{dist123["final_480"]["false_positive_rate"]*100:.2f}%`)** | `{fin_m["avg_inference_ms"]} / {fin_m["p95_inference_ms"]} ms` |
 | *Reference (`640×640`, conf=`{ref640["confidence_threshold"]:.2f}`)* | `{ref640["precision"] * 100:.2f}%` | `{ref640["recall"] * 100:.2f}%` | `{ref640["f1_score"] * 100:.2f}%` | `{ref640["ap_50"] * 100:.2f}%` | `{ref640["tp"]} / {ref640["fp"]} / {ref640["fn"]}` | `{ref640["negative_fpr"] * 100:.2f}%` | `—` | `{ref640["avg_inference_ms"]} / {ref640["p95_inference_ms"]} ms` |
 
-![Phone Detection Improvement Comparison](../evaluation/results/charts/phone_improvement_comparison.png)
+![Phone Detection Improvement Comparison](charts/phone_improvement_comparison.png)
 """
 
     dp_highlight = ""
@@ -162,7 +162,7 @@ Generated from reproducible offline evaluation scripts (`python evaluation/run_a
   - **Confusion Matrix (`340` probes)**: TP=`{cm_f["tp"]}`, FN=`{cm_f["fn"]}`, FP=`{cm_f["fp"]}`, TN=`{cm_f["tn"]}`
   - **Quality & Safeguard Filters**: blur rejected=`{face["quality_and_safeguard_checks"]["blur_rejected"]}`, dark rejected=`{face["quality_and_safeguard_checks"]["dark_rejected"]}`, no-face rejected=`{face["quality_and_safeguard_checks"]["no_face_rejected"]}`, multi-face rejected=`{face["quality_and_safeguard_checks"]["multi_face_rejected"]}`
 
-![SFace Confusion Matrix and Score Distribution](../evaluation/results/charts/face_verification_eval.png)
+![SFace Confusion Matrix and Score Distribution](charts/face_verification_eval.png)
 
 ### B. Object Detection (`YOLO11n ONNX`, `{yolo_sz}×{yolo_sz}` CPU on `COCO128` + Real Phone Evaluation)
 - **Production Class `67` (`cell phone`, `conf={obj["confidence_threshold"]}`, `nms={obj["nms_threshold"]}`, `IoU={obj["iou_match_threshold"]}`) on `COCO128` (`n=128`)**:
@@ -173,7 +173,7 @@ Generated from reproducible offline evaluation scripts (`python evaluation/run_a
   - **Precision**: `{obj_all["precision"] * 100:.2f}%` | **Recall**: `{obj_all["recall"] * 100:.2f}%` | **F1-Score**: `{obj_all["f1_score"] * 100:.2f}%` | **mAP@50**: `{obj_all["map_50"] * 100:.2f}%`
   - **CPU Latency (`{yolo_sz}×{yolo_sz}`)**: avg `{obj["avg_inference_ms"]} ms` (median `{obj["median_inference_ms"]} ms`, `p95`: `{obj["p95_inference_ms"]} ms`)
 
-![YOLO11n COCO128 Confusion Matrix and Metrics](../evaluation/results/charts/yolo_detection_eval.png)
+![YOLO11n COCO128 Confusion Matrix and Metrics](charts/yolo_detection_eval.png)
 {dp_section}
 
 ### C. Liveness, Fatigue, Attention & Phone Activity (Controlled Scenario Validation)
@@ -208,7 +208,7 @@ Running calibrated `CombinedDriverMonitoringService` (MediaPipe + Fatigue + Atte
 - **Database Persistence Optimization (60s Coalescing Benchmark)**: Reduced `544` write batches / `1,723` incident writes (Phase 6.1 baseline) down to **`{persist["write_batches"]}` write batches / `{persist["incidents_written"]}` incident writes** (`{persist["coalesced_incidents"]}` intermediate updates coalesced, `{persist["failed_batches"]}` failed batches, `{persist["avg_enqueue_overhead_ms"]} ms` enqueue overhead).
 - **Frontend Production Bundle**: `{fe.get("initial_entry_js_kb")} kB` initial entry chunk across `{fe.get("js_chunk_count")} JS chunks` (split from `1,198.70 kB` monolithic bundle).
 
-![CPU Component Latency Breakdown and 60s Resource Timeline](../evaluation/results/charts/runtime_performance_60s.png)
+![CPU Component Latency Breakdown and 60s Resource Timeline](charts/runtime_performance_60s.png)
 
 ---
 
@@ -284,9 +284,7 @@ def main() -> None:
     metrics_path = results_dir / "metrics.json"
     metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
 
-    docs_dir = ROOT_DIR / "docs"
-    docs_dir.mkdir(parents=True, exist_ok=True)
-    report_path = docs_dir / "EVALUATION_REPORT.md"
+    report_path = results_dir / "generated_report.md"
     report_path.write_text(_render_report_markdown(metrics), encoding="utf-8")
 
     print(

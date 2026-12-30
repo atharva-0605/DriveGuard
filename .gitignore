@@ -61,8 +61,6 @@ data/*
 *.jpg
 *.jpeg
 *.png
-!docs/images/architecture.png
-!docs/screenshots/*.png
 !showcase/assets/images/*.png
 !showcase/assets/screenshots/*.png
 !evaluation/results/charts/*.png
@@ -76,6 +74,7 @@ data/*
 
 # Evaluation downloaded datasets (keep reports, scripts & configs tracked)
 evaluation/data/
+evaluation/results/generated_report.md
 
 # Logs & OS/Editor metadata
 *.log
